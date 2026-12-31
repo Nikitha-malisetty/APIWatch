@@ -1,0 +1,6 @@
+fastapi[standard]
+sqlalchemy>=2.0
+apscheduler>=3.10,<4
+psycopg[binary]
+python-dotenv
+pytest

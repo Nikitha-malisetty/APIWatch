@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APIWatch — API monitoring</title>
+<style>
+:root{color-scheme:dark;--bg:#0b101b;--panel:#121b2a;--panel2:#172233;--edge:#253349;--text:#edf3fc;--muted:#9aabc3;--blue:#76a8ff;--green:#53d7a0;--red:#ff8292;--yellow:#f4c86f;--radius:16px}
+*{box-sizing:border-box} [hidden]{display:none!important} body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif} button,input,select{font:inherit} button{cursor:pointer} a{color:var(--blue)} button:disabled{opacity:.55;cursor:not-allowed} button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px} h1,h2,h3,p{margin:0} h1{font-size:clamp(25px,3vw,34px);letter-spacing:-.04em;line-height:1.15} h2{font-size:17px;letter-spacing:-.02em} h3{font-size:14px} .muted{color:var(--muted)} .small{font-size:12px}.num{font-variant-numeric:tabular-nums}.brand{display:flex;align-items:center;gap:11px;font-weight:750;font-size:21px;letter-spacing:-.045em}.mark{display:grid;place-items:center;border-radius:11px;width:39px;height:39px;color:#d9eaff;background:#284c86;box-shadow:inset 0 0 0 1px #5881bd;font-size:24px;line-height:1}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--edge);border-radius:9px;padding:9px 13px;color:var(--text);background:var(--panel2);font-weight:650;white-space:nowrap;min-height:38px}.btn:hover:not(:disabled){background:#21324a;border-color:#4a6488}.primary{background:#487ee8;border-color:#729dff;color:#fff}.primary:hover:not(:disabled){background:#3269d4}.danger{color:var(--red)}.ghost{background:transparent}.input{width:100%;min-width:0;border:1px solid var(--edge);border-radius:10px;background:#0e1624;color:var(--text);padding:12px 13px;outline:none}.input::placeholder{color:#8292aa}.input:focus{border-color:var(--blue)}.label{display:block;font-weight:650;margin-bottom:7px}
+.auth-screen{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);max-width:1440px;margin:auto}.auth-intro{padding:clamp(30px,7vw,110px);display:flex;flex-direction:column;justify-content:space-between;min-height:620px;background:radial-gradient(ellipse at 0% 0%,#1a3354 0%,transparent 60%)}.intro-content{max-width:530px;padding:40px 0}.intro-content h1{font-size:clamp(38px,5vw,66px);letter-spacing:-.055em;line-height:1.08;margin:22px 0}.intro-content p{font-size:17px;max-width:440px;color:var(--muted)}.pulse-demo{position:relative;margin-top:40px;border:1px solid #344c6c;background:#101b2c;border-radius:18px;padding:22px;overflow:hidden}.demo-line{display:flex;align-items:center;gap:12px;margin-top:18px}.demo-line i{height:38px;flex:1;background:#245e52;border-radius:4px;transform-origin:bottom}.demo-line i:nth-child(4n){height:23px}.demo-line i:nth-child(5n){height:30px}.demo-label{display:flex;align-items:center;justify-content:space-between}.auth-wrap{display:grid;place-items:center;padding:30px;border-left:1px solid var(--edge)}.auth-card{width:min(100%,420px);padding:32px;border:1px solid var(--edge);background:var(--panel);border-radius:22px;box-shadow:0 22px 70px #0004}.auth-card h2{font-size:27px;letter-spacing:-.04em;margin-bottom:5px}.tabs{display:flex;padding:4px;border-radius:11px;border:1px solid var(--edge);background:#0d1522;margin:25px 0;gap:4px}.tab{flex:1;border:0;background:transparent;color:var(--muted);padding:9px;border-radius:7px;font-weight:650}.tab.active{background:#26364e;color:var(--text)}.field{margin:16px 0}.auth-card .primary{width:100%;margin-top:9px;padding:12px}.notice{padding:11px 13px;border:1px solid #4e4350;color:#ffd0d6;background:#30212d;border-radius:10px;overflow-wrap:anywhere;margin-top:14px}.notice.ok{border-color:#245448;color:#a7edcb;background:#17342e}.notice.info{background:#17263f;color:#c1d6ff;border-color:#2d466d}
+.topbar{position:sticky;top:0;z-index:5;background:#0e1523f5;border-bottom:1px solid var(--edge);backdrop-filter:blur(12px)}.top-inner{max-width:1420px;margin:auto;padding:13px 32px;display:flex;align-items:center;justify-content:space-between;gap:15px}.account{display:flex;align-items:center;gap:13px;min-width:0}.avatar{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:#243d62;color:#bbd2ff;font-weight:700}.user-email{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.layout{max-width:1420px;margin:auto;padding:38px 32px 60px}.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:26px}.heading p{margin-top:8px}.refresh-info{display:flex;align-items:center;gap:9px;white-space:nowrap}.live-dot{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 0 4px #53d7a01a;display:inline-block;flex:none}.live-dot.off{background:var(--yellow);box-shadow:none}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}.metric{background:var(--panel);border:1px solid var(--edge);border-radius:var(--radius);padding:20px;position:relative;overflow:hidden}.metric-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);gap:8px}.metric-icon{font-size:18px;color:var(--blue)}.metric-value{font-size:37px;letter-spacing:-.045em;line-height:1.3;font-weight:750;margin:10px 0 3px}.metric .small{color:var(--muted)}.green{color:var(--green)}.red{color:var(--red)}.yellow{color:var(--yellow)}.panel{background:var(--panel);border:1px solid var(--edge);border-radius:var(--radius);overflow:hidden}.panel-head{padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--edge)}.panel-head p{margin-top:4px}.add-form{display:flex;gap:10px;align-items:center;padding:18px 22px;border-bottom:1px solid var(--edge)}.add-form .input{flex:1}.toolbar{display:flex;align-items:center;gap:10px;padding:14px 22px;justify-content:space-between;flex-wrap:wrap}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters .input{width:220px;padding:9px 11px}.filters select{width:auto}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;background:#101927;color:var(--muted);font-size:12px;letter-spacing:.025em;font-weight:650;padding:12px 18px;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge)}td{padding:16px 18px;border-bottom:1px solid #223045}tr:last-child td{border-bottom:0}tbody tr:hover{background:#151f30}.url-cell{width:35%;min-width:230px;max-width:400px;white-space:normal;overflow-wrap:anywhere}.url-name{font-weight:700;font-size:14px}.url-full{font-size:12px;color:var(--muted);margin-top:4px}.status{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:6px;font-size:12px;font-weight:750;white-space:nowrap;background:#25334a;color:#b8c7df}.status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor}.status.up{color:var(--green);background:#17382f}.status.down{color:var(--red);background:#402532}.status.waiting{color:var(--yellow);background:#3a3021}.row-actions{display:flex;gap:6px}.row-actions .btn{font-size:12px;min-height:32px;padding:6px 9px}.uptime{min-width:90px}.track{height:4px;background:#2b3a50;border-radius:10px;margin-top:7px;width:76px;overflow:hidden}.fill{height:100%;background:var(--green)}.empty{padding:46px 22px;text-align:center}.empty h3{font-size:17px;margin-bottom:5px}.footer{color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px;font-size:12px}.history-panel{margin-top:22px}.history-body{padding:22px}.history-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-bottom:18px}.chart-box{min-width:0;background:#0e1725;border:1px solid var(--edge);border-radius:12px;padding:16px}.chart-box h3{margin-bottom:4px}.chart-box canvas{width:100%;height:168px;display:block;margin-top:10px}.timeline{display:flex;align-items:stretch;gap:4px;margin:20px 0 12px;min-height:45px}.timeline-item{flex:1;min-width:3px;border-radius:4px;background:#25334a}.timeline-item.up{background:var(--green)}.timeline-item.down{background:var(--red)}.legend{display:flex;gap:13px;color:var(--muted);font-size:12px;flex-wrap:wrap}.legend span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;background:var(--green)}.legend span:last-child:before{background:var(--red)}.history-title{overflow-wrap:anywhere}.history-filter{display:flex;align-items:center;gap:7px;font-size:13px;white-space:nowrap}.history-filter input{accent-color:#487ee8}.close-icon{font-size:19px;padding:4px 10px}
+@media(max-width:1000px){.auth-intro{padding:40px}.metric{padding:16px}.row-actions{flex-wrap:wrap}.history-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.auth-screen{grid-template-columns:1fr;min-height:100vh}.auth-intro{min-height:0;padding:24px}.intro-content{padding:22px 0 0}.intro-content h1{font-size:36px;margin:12px 0}.intro-content p{font-size:14px}.pulse-demo,.auth-intro>.small{display:none}.auth-wrap{border:0;padding:10px 20px 32px;align-items:start}.auth-card{padding:24px}.top-inner{padding:12px 15px}.user-email{display:none}.avatar{display:none}.layout{padding:24px 15px 40px}.heading{align-items:flex-start;flex-direction:column;gap:12px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{padding:13px}.metric-value{font-size:31px}.panel-head{padding:16px}.add-form{padding:14px 16px;flex-wrap:wrap}.add-form .input{flex-basis:100%}.add-form .btn{width:100%}.toolbar{padding:13px 16px}.filters{width:100%}.filters .input{flex:1;width:110px}.filters select{flex:0 1 auto}.history-grid{grid-template-columns:1fr}.history-body{padding:14px}.history-filter{white-space:normal}.history-panel .panel-head{flex-wrap:wrap}.top-inner .brand{font-size:19px}.top-inner .btn{padding:7px 10px}.url-cell{min-width:200px}th,td{padding:12px}.metric-top{font-size:12px}}
+</style>
+</head>
+<body>
+<main id="authScreen" class="auth-screen">
+  <section class="auth-intro">
+    <div class="brand"><span class="mark" aria-hidden="true">⌁</span>APIWatch</div>
+    <div class="intro-content">
+      <h1>Know when your APIs go down.</h1>
+      <p>Track availability, understand response times, and get notified when your endpoints need attention.</p>
+      <div class="pulse-demo" aria-hidden="true"><div class="demo-label"><strong>Availability monitoring</strong><span class="small green">● Status checks</span></div><div class="demo-line"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="small" style="font-size:12px;margin-top:15px">Illustration of a healthy endpoint</p></div>
+    </div>
+    <p class="small muted">API uptime • Response time • Email alerts</p>
+  </section>
+  <section class="auth-wrap">
+    <div class="auth-card">
+      <h2 id="authTitle">Welcome back</h2><p id="authSubtitle" class="muted">Log in to your monitoring dashboard.</p>
+      <div class="tabs" aria-label="Account mode"><button class="tab active" id="loginTab" type="button" aria-pressed="true">Log in</button><button class="tab" id="signupTab" type="button" aria-pressed="false">Sign up</button></div>
+      <form id="authForm">
+        <div class="field"><label class="label" for="email">Email address</label><input class="input" id="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+        <div class="field"><label class="label" for="password">Password</label><input class="input" id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required maxlength="100" aria-describedby="passwordHint"><p id="passwordHint" class="small muted" hidden style="margin-top:6px">Use at least 8 characters.</p></div>
+        <button class="btn primary" id="authSubmit" type="submit">Log in</button>
+        <div id="authMessage" class="notice" role="status" hidden></div>
+      </form>
+    </div>
+  </section>
+</main>
+<div id="dashboard" hidden>
+  <header class="topbar"><div class="top-inner"><div class="brand"><span class="mark" aria-hidden="true">⌁</span>APIWatch</div><div class="account"><div class="avatar" id="avatar" aria-hidden="true"></div><span class="user-email" id="accountEmail"></span><a class="btn ghost" href="/docs" target="_blank" rel="noopener noreferrer">API docs ↗</a><button class="btn" id="logout">Log out</button></div></div></header>
+  <main class="layout">
+    <div class="heading"><div><h1>Monitoring overview</h1><p class="muted">Track the health and performance of your endpoints.</p></div><div class="refresh-info"><span id="liveDot" class="live-dot"></span><span id="lastRefresh" class="small muted">Loading monitors…</span><button class="btn ghost" id="refresh" type="button">↻ Refresh</button></div></div>
+    <section class="metrics" aria-label="Monitoring summary">
+      <div class="metric"><div class="metric-top">Total monitors <span class="metric-icon">◎</span></div><div class="metric-value num" id="total">0</div><div class="small" id="capacity">0 of 10 monitors</div></div>
+      <div class="metric"><div class="metric-top">Operational <span class="metric-icon green">✓</span></div><div class="metric-value num green" id="up">0</div><div class="small">Latest check is successful</div></div>
+      <div class="metric"><div class="metric-top">Down <span class="metric-icon red">!</span></div><div class="metric-value num red" id="down">0</div><div class="small" id="waiting">0 waiting for first check</div></div>
+      <div class="metric"><div class="metric-top">Average uptime <span class="metric-icon">↗</span></div><div class="metric-value num" id="avg">—</div><div class="small">Mean of checked monitors</div></div>
+    </section>
+    <section class="panel" aria-labelledby="monitorsTitle">
+      <div class="panel-head"><div><h2 id="monitorsTitle">API monitors</h2><p class="muted small">Add a public HTTP or HTTPS endpoint to start monitoring.</p></div><span class="small muted" id="monitorCount">0 monitors</span></div>
+      <form class="add-form" id="addForm"><input class="input" id="url" type="url" placeholder="https://api.example.com/health" required aria-label="API endpoint URL"><button class="btn primary" id="addButton" type="submit">＋ Add monitor</button></form>
+      <div id="dashMessage" class="notice" role="status" hidden style="margin:12px 22px"></div>
+      <div class="toolbar"><div class="filters"><input class="input" id="search" type="search" placeholder="Search endpoints" aria-label="Search endpoints"><select class="input" id="filter" aria-label="Filter by status"><option value="all">All statuses</option><option value="up">Operational</option><option value="down">Down</option><option value="waiting">Waiting</option></select></div><span class="small muted" id="shown"></span></div>
+      <div class="table-wrap"><table id="monitorTable" hidden><thead><tr><th>Endpoint</th><th>Status</th><th>Response time</th><th>Uptime</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div class="empty" id="empty"><h3>No monitors yet</h3><p class="muted">Add your first endpoint to begin tracking availability.</p></div>
+    </section>
+    <section class="panel history-panel" id="historyPanel" aria-labelledby="historyHeading" hidden>
+      <div class="panel-head"><div class="history-title"><h2 id="historyHeading">Monitor history</h2><p class="small muted" id="historyUrl"></p></div><button class="btn ghost close-icon" id="closeHistory" aria-label="Close history">×</button></div>
+      <div class="history-body"><p class="notice info" id="historyMessage" role="status" hidden></p>
+        <div class="history-grid"><div class="chart-box"><h3>Response time</h3><p class="muted small">Latest 20 checks · milliseconds</p><canvas id="latencyChart" role="img" aria-label="Response-time history; values are available in the table below"></canvas></div><div class="chart-box"><h3>Availability</h3><p class="muted small" id="sampleUptime">—</p><div class="timeline" id="timeline" role="img" aria-label="Check statuses from oldest to newest"></div><div class="legend"><span>UP</span><span>DOWN</span></div><p class="small muted" style="margin-top:8px">Oldest → newest</p></div></div>
+        <div class="panel-head" style="padding:5px 0 15px;border:0"><h3>Recent checks</h3><label class="history-filter"><input type="checkbox" id="onlyFailures">Failures only</label></div>
+        <div class="table-wrap"><table><thead><tr><th>Checked at</th><th>Status</th><th>HTTP code</th><th>Response time</th></tr></thead><tbody id="historyRows"></tbody></table></div><p id="noHistory" class="muted small" style="padding:15px 0" hidden>No checks found.</p>
+      </div>
+    </section>
+    <footer class="footer"><span>APIWatch</span><span>Dashboard refreshes every 15 seconds · Monitoring runs on the server</span></footer>
+  </main>
+</div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let auth="", session=0, mode="login", timer=null, monitors=[], selected=null, historyData=[], historyRequest=0, refreshRequest=0, authBusy=false, addBusy=false;
+const busyIds=new Set();
+function notice(id,text="",kind="error"){const el=$(id);el.textContent=text;el.className="notice "+(kind==="error"?"":kind);el.hidden=!text;}
+function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
+function state(m){return m.is_up===true?"up":m.is_up===false?"down":"waiting";}
+function status(m){const s=state(m);return el("span",s==="up"?"UP":s==="down"?"DOWN":"Waiting","status "+s);}
+function setMode(next){if(authBusy)return;mode=next;const signup=next==="signup";$("authTitle").textContent=signup?"Create your account":"Welcome back";$("authSubtitle").textContent=signup?"Start monitoring your APIs.":"Log in to your monitoring dashboard.";$("loginTab").classList.toggle("active",!signup);$("signupTab").classList.toggle("active",signup);$("loginTab").setAttribute("aria-pressed",String(!signup));$("signupTab").setAttribute("aria-pressed",String(signup));$("authSubmit").textContent=signup?"Create account":"Log in";$("password").autocomplete=signup?"new-password":"current-password";$("password").minLength=signup?8:0;$("passwordHint").hidden=!signup;notice("authMessage");}
+async function api(path,{method="GET",body,authorization=auth}={}){
+  const headers={Accept:"application/json"};if(body!==undefined)headers["Content-Type"]="application/json";if(authorization)headers.Authorization=authorization;
+  const res=await fetch(path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),credentials:"omit",cache:"no-store"});
+  let data;try{data=await res.json()}catch{data=null}
+  if(!res.ok){let detail=data?.detail;const msg=typeof detail==="string"?detail:Array.isArray(detail)?detail.map(d=>d.msg).filter(Boolean).join("; "):"Request failed ("+res.status+")";const error=new Error(msg);error.status=res.status;throw error;}
+  return data;
+}
+function errorText(e){return e instanceof TypeError?"Could not reach APIWatch. Check that the FastAPI server is running.":e.message||"Something went wrong.";}
+$("loginTab").onclick=()=>setMode("login");$("signupTab").onclick=()=>setMode("signup");
+$("authForm").onsubmit=async e=>{
+  e.preventDefault();if(authBusy)return;authBusy=true;const signup=mode==="signup",email=$("email").value.trim(),password=$("password").value;let created=false;
+  $("authSubmit").disabled=true;$("loginTab").disabled=true;$("signupTab").disabled=true;$("authSubmit").textContent=signup?"Creating account…":"Logging in…";notice("authMessage");
+  try{
+    if(/[^\x00-\x7F]/.test(email+password))throw new Error("The current server supports ASCII login credentials only.");
+    if(signup){await api("/signup",{method:"POST",body:{email,password},authorization:""});created=true;}
+    const token="Basic "+btoa(email+":"+password);
+    const data=await api("/monitors",{authorization:token});
+    session++;auth=token;monitors=data;$("password").value="";$("accountEmail").textContent=email;$("avatar").textContent=email.charAt(0).toUpperCase();$("authScreen").hidden=true;$("dashboard").hidden=false;render();markRefreshed();timer=setInterval(()=>refresh(true),15000);
+  }catch(err){notice("authMessage",(created?"Account created. Please log in. ":"")+errorText(err));if(created){authBusy=false;setMode("login");notice("authMessage","Account created. Please log in. "+errorText(err));}}
+  finally{authBusy=false;$("authSubmit").disabled=false;$("loginTab").disabled=false;$("signupTab").disabled=false;$("authSubmit").textContent=mode==="signup"?"Create account":"Log in";}
+};
+function logout(message=""){session++;clearInterval(timer);timer=null;auth="";monitors=[];busyIds.clear();addBusy=false;refreshRequest++;historyRequest++;selected=null;historyData=[];$("dashboard").hidden=true;$("authScreen").hidden=false;$("historyPanel").hidden=true;$("rows").replaceChildren();$("historyRows").replaceChildren();$("timeline").replaceChildren();$("historyUrl").textContent="";$("accountEmail").textContent="";$("avatar").textContent="";$("url").value="";$("search").value="";$("filter").value="all";$("email").value="";$("password").value="";$("refresh").disabled=false;$("addButton").textContent="＋ Add monitor";notice("dashMessage");setMode("login");if(message)notice("authMessage",message);$("email").focus();}
+$("logout").onclick=()=>logout();
+function handleError(err,which="dashMessage"){if(err.status===401||err.status===403){logout("Please log in again.");return;}notice(which,errorText(err));}
+function markRefreshed(){const time=new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"});$("lastRefresh").textContent="Updated "+time;$("liveDot").classList.remove("off");}
+let activeRefresh=null;
+async function refresh(quiet=false){
+  if(!auth)return;const gen=session;
+  if(quiet&&activeRefresh===gen)return;activeRefresh=gen;
+  const req=++refreshRequest;$("refresh").disabled=true;
+  try{const data=await api("/monitors");if(gen!==session||req!==refreshRequest)return;monitors=data;render();markRefreshed();if(selected!==null){if(!monitors.some(m=>m.id===selected))closeHistory();else await loadHistory();}}
+  catch(err){if(gen===session){$("lastRefresh").textContent="Refresh failed";$("liveDot").classList.add("off");if(!quiet||err.status===401||err.status===403)handleError(err);}}
+  finally{if(gen===session&&req===refreshRequest){activeRefresh=null;$("refresh").disabled=false;}}
+}
+$("refresh").onclick=()=>refresh();
+function render(){
+  $("total").textContent=monitors.length;$("capacity").textContent=monitors.length+" of 10 monitors";$("up").textContent=monitors.filter(m=>m.is_up===true).length;$("down").textContent=monitors.filter(m=>m.is_up===false).length;$("waiting").textContent=monitors.filter(m=>m.is_up==null).length+" waiting for first check";
+  const checked=monitors.filter(m=>m.uptime_percent!=null);$("avg").textContent=checked.length?(checked.reduce((a,m)=>a+m.uptime_percent,0)/checked.length).toFixed(1)+"%":"—";$("monitorCount").textContent=monitors.length+" monitor"+(monitors.length===1?"":"s");$("addButton").disabled=addBusy||monitors.length>=10;$("url").disabled=addBusy||monitors.length>=10;
+  const term=$("search").value.trim().toLowerCase(),filter=$("filter").value;const list=monitors.filter(m=>m.url.toLowerCase().includes(term)&&(filter==="all"||state(m)===filter));$("shown").textContent="Showing "+list.length+" of "+monitors.length;$("monitorTable").hidden=!list.length;$("empty").hidden=!!list.length;
+  $("empty").querySelector("h3").textContent=monitors.length?"No matching monitors":"No monitors yet";$("empty").querySelector("p").textContent=monitors.length?"Try another search or status filter.":"Add your first endpoint to begin tracking availability.";
+  const fragment=document.createDocumentFragment();
+  for(const m of list){const row=el("tr");let host=m.url;try{host=new URL(m.url).hostname}catch{}const u=el("td",undefined,"url-cell");u.append(el("div",host,"url-name"),el("div",m.url,"url-full"));row.append(u);const st=el("td");st.append(status(m));row.append(st,el("td",m.response_ms==null?"—":m.response_ms+" ms","num"));
+    const uptime=el("td",undefined,"uptime num");uptime.append(el("span",m.uptime_percent==null?"—":m.uptime_percent.toFixed(1)+"%"));if(m.uptime_percent!=null){const track=el("div",undefined,"track"),fill=el("div",undefined,"fill");fill.style.width=Math.max(0,Math.min(100,m.uptime_percent))+"%";if(m.uptime_percent<90)fill.style.background="var(--red)";track.append(fill);uptime.append(track);}row.append(uptime);
+    const actionCell=el("td"),actions=el("div",undefined,"row-actions");for(const [label,fn,cls] of [[busyIds.has(m.id)?"Working…":"Check now",()=>mutate(m,"check"),""],["History",()=>openHistory(m),""],["Delete",()=>mutate(m,"delete"),"danger"]]){const b=el("button",label,"btn "+cls);b.type="button";b.disabled=busyIds.has(m.id);b.onclick=fn;actions.append(b);}actionCell.append(actions);row.append(actionCell);fragment.append(row);
+  }$("rows").replaceChildren(fragment);
+}
+$("search").oninput=render;$("filter").onchange=render;
+$("addForm").onsubmit=async e=>{
+  e.preventDefault();if(addBusy||!auth||monitors.length>=10)return;const gen=session;const url=$("url").value.trim();try{const u=new URL(url);if(!["http:","https:"].includes(u.protocol))throw Error();}catch{notice("dashMessage","Enter a valid HTTP or HTTPS URL.");return;}
+  addBusy=true;$("addButton").textContent="Adding…";render();notice("dashMessage");let added=null;
+  try{added=await api("/monitors",{method:"POST",body:{url}});if(gen!==session)return;$("url").value="";await api("/monitors/"+added.id+"/check",{method:"POST"});if(gen===session)notice("dashMessage","Monitor added and checked.","ok");}
+  catch(err){if(gen===session){if(added&&err.status!==401&&err.status!==403)notice("dashMessage","Monitor added, but the first check failed: "+errorText(err));else handleError(err);}}
+  finally{if(gen===session){addBusy=false;$("addButton").textContent="＋ Add monitor";render();await refresh();}}
+};
+async function mutate(m,action){
+  if(busyIds.has(m.id)||!auth)return;if(action==="delete"&&!confirm("Delete this monitor and its check history?\n"+m.url))return;
+  const gen=session;busyIds.add(m.id);render();notice("dashMessage");
+  try{await api("/monitors/"+m.id+(action==="check"?"/check":""),{method:action==="check"?"POST":"DELETE"});if(gen!==session)return;if(action==="delete"&&selected===m.id)closeHistory();notice("dashMessage",action==="check"?"API check completed.":"Monitor deleted.","ok");}
+  catch(err){if(gen===session)handleError(err);}
+  finally{if(gen===session){busyIds.delete(m.id);render();await refresh();}}
+}
+function openHistory(m){selected=m.id;$("historyUrl").textContent=m.url;$("historyPanel").hidden=false;$("onlyFailures").checked=false;historyData=[];renderHistory();loadHistory();$("historyPanel").scrollIntoView({behavior:"smooth",block:"start"});}
+function closeHistory(){selected=null;historyRequest++;historyData=[];$("historyPanel").hidden=true;}
+$("closeHistory").onclick=closeHistory;$("onlyFailures").onchange=()=>loadHistory();
+async function loadHistory(){
+  if(selected===null||!auth)return;const gen=session,id=selected,r=++historyRequest,failures=$("onlyFailures").checked;notice("historyMessage","Loading history…","info");
+  try{const all=await api("/monitors/"+id+"/history");const list=failures?await api("/monitors/"+id+"/history?failures_only=true"):all;if(gen!==session||id!==selected||r!==historyRequest)return;historyData=all;renderHistory(list);notice("historyMessage");}
+  catch(err){if(gen===session&&id===selected&&r===historyRequest)handleError(err,"historyMessage");}
+}
+function checkedDate(value){if(!value)return "—";const raw=String(value),normalized=/Z$|[+-]\d{2}:\d{2}$/.test(raw)?raw:raw+"Z";const date=new Date(normalized);return isNaN(date.getTime())?raw:date.toLocaleString();}
+function renderHistory(list=historyData){
+  $("historyRows").replaceChildren();for(const c of list){const row=el("tr"),st=el("td");st.append(status(c));row.append(el("td",checkedDate(c.checked_at)),st,el("td",c.status_code??"No response","num"),el("td",c.response_ms==null?"—":c.response_ms+" ms","num"));$("historyRows").append(row);}
+  $("noHistory").hidden=!!list.length;const chronological=[...historyData].reverse();$("timeline").replaceChildren(...chronological.map(c=>{const box=el("div",undefined,"timeline-item "+state(c));box.title=checkedDate(c.checked_at)+" — "+(c.is_up?"UP":"DOWN");return box;}));
+  $("sampleUptime").textContent=chronological.length?(chronological.filter(c=>c.is_up).length/chronological.length*100).toFixed(1)+"% across "+chronological.length+" recent checks":"No checks yet";drawChart();
+}
+function drawChart(){
+  if($("historyPanel").hidden)return;const canvas=$("latencyChart"),w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;const ratio=window.devicePixelRatio||1;canvas.width=w*ratio;canvas.height=h*ratio;const ctx=canvas.getContext("2d");ctx.scale(ratio,ratio);const values=[...historyData].reverse().map(c=>c.response_ms).filter(Number.isFinite);ctx.font="11px system-ui";ctx.fillStyle="#9aabc3";if(!values.length){ctx.fillText("No response-time data yet",12,32);return;}const left=46,right=12,top=12,bottom=25,plotW=Math.max(1,w-left-right),plotH=h-top-bottom,max=Math.max(100,Math.ceil(Math.max(...values)/100)*100);ctx.strokeStyle="#29384f";ctx.textAlign="right";for(let i=0;i<=3;i++){const y=top+plotH*i/3;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke();ctx.fillText(Math.round(max*(1-i/3)),left-7,y+4);}const pts=values.map((v,i)=>[left+(values.length===1?plotW/2:i/(values.length-1)*plotW),top+plotH*(1-v/max)]);ctx.strokeStyle="#76a8ff";ctx.lineWidth=2;ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();ctx.fillStyle="#76a8ff";for(const [x,y] of pts){ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fill();}ctx.textAlign="left";ctx.fillStyle="#9aabc3";ctx.fillText("Oldest",left,h-6);ctx.textAlign="right";ctx.fillText("Latest",w-right,h-6);
+}
+window.addEventListener("resize",drawChart);
+</script>
+</body>
+</html>
